@@ -38,6 +38,9 @@ for line_number, row in enumerate(reader, start=2):
         except ValueError:
             skipped_rows += 1
             skipped_details.append(f" Row {line_number}: ValueError - could not convert '{row['amount']}' to float")
+        except KeyError as e:
+            skipped_rows += 1
+            skipped_details.append(f"{line_number}: KeyError - missing column {e}")
 
 print("=== CSV Report ===")
 print(f"Rows attempted:  {attempted_rows:>3}")
