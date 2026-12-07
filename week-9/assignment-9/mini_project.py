@@ -32,6 +32,7 @@ try:
 except requests.exceptions.RequestException as e:
     print(f"Error fetching data: {e}")
     #return []
+    exit()
     
 # Parse into a cleaned list of dictionaries
 cleaned = []
@@ -79,11 +80,12 @@ while True:
         if matches:
             print(f"Found: {len(matches)}")
             for match in matches:
-                print(f"{match['name']} | Capital: {match['capital']} | Region: {match['region']} |")
+                print(f"{match['name']} | Capital: {match['capital']} | Region: {match['region']} | Population: {match.get("population") if "population" in match else match.get("poulation", 0)}")
                 print(" ")
         else:
             print(f"No countries found matching: {search_name}") # Population: {match['population']}
             print(" ")
+
     # Filter by 'region' logic
     elif choice == "2":
         filter_region = input("Enter a region, e.g. 'Africa', 'Asia', 'Europe': ").strip().lower()
@@ -91,21 +93,28 @@ while True:
 
         # Loop to find the countries that match the region
         for country in cleaned:
-            # Compare if country['region'] is equal to filter_region
+          # Compare if country['region'] is equal to filter_region
             if country["region"].lower() == filter_region:
 
                 # Apend the found country to our 'matches' variable
                 matches.append(country)
+        
+        # check for first item - helpped me find the misspelling poulation word in a country.
+        print(matches[0])
+
+        # This helps with the mispelling poulation word in country. 
+        for country in matches:
+            country["population"] = country.pop("poulation")
 
         # Print all countries in that region sorted by population (largest first)
-        sorted_countries = sorted(matches, key=lambda c:["population"], reverse=False)
+        sorted_countries = sorted(matches, key=lambda match: match.get("population") if "population" in match else match.get("poulation", 0), reverse=True)
 
         # Print sorted countries
         if sorted_countries:
             print(f"Sorted countries: {filter_region.title()} sorted by population):")
             print(" ")
             for match in sorted_countries:
-                print(f"{match['name']} | Capital: {match['capital']} |")#  Population: {match['population']}
+                print(f"{match['name']} | Capital: {match['capital']} |  Population: {match.get("population") if "population" in match else match.get("poulation", 0)}")#
                 print(" ")
         else:
             print(f"No countries found in region '{filter_region}' ")
