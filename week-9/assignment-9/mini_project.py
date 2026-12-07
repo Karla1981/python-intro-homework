@@ -16,12 +16,10 @@ url = "https://api.restcountries.com/countries/v5?response_fields=names.common,c
 
 # The API_KEY is sent with every request in an Authorization header
 headers = {"Authorization": f"Bearer {API_KEY}"}
-# Params tells tne API_KEY to send these four fields for each country
-params = {"response_fields": "names.common, capitals, region, population"}
 
 # try - exception 
 try:
-    response = requests.get(url, headers=headers, params=params)
+    response = requests.get(url, headers=headers)
     # Checks for the http status code and cratches the program if the request failed
     response.raise_for_status()
 
@@ -38,7 +36,7 @@ except requests.exceptions.RequestException as e:
 cleaned = []
 
 # iterate onver the extracted list of countries - test for 3 countries
-for country in countries:# test -> [:3]
+for country in countries:
 
     # save 'capitals' in capital_list
     capital_list = country.get("capitals")
@@ -71,9 +69,7 @@ while True:
         for country in cleaned:
             if search_name in country["name"].lower():
                 matches.append(country)
-        if matches:
-            print(f"Found matches: {matches}")
-            print(" ")
+                
         # print all matches if there's any
         if matches:
             print(f"Found: {len(matches)}")
