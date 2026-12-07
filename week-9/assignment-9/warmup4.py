@@ -22,11 +22,5 @@ def fetch_countries():
         print(f"Error: Could not reach the server. Check your connection and try again.")
         return []
     cleaned = []
-    for item in countries:
-        capitals_list = countries.get("capitals")
-        cleaned.append({
-            "name": item["name"]["common"],
-            "capital": capitals_list[0]["name"] if capitals_list else "N/A"
-        })  
     return cleaned
 print(f"Countries: {fetch_countries()}")

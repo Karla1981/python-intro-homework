@@ -17,7 +17,7 @@ url = "https://api.restcountries.com/countries/v5?response_fields=names.common,c
 # The API_KEY is sent with every request in an Authorization header
 headers = {"Authorization": f"Bearer {API_KEY}"}
 # Params tells tne API_KEY to send these four fields for each country
-params = {"send_response_fields": "names.common, capitals, region, population"}
+params = {"response_fields": "names.common, capitals, region, population"}
 
 # try - exception 
 try:
@@ -49,8 +49,6 @@ for country in countries:# test -> [:3]
         "region": country["region"],
         "poulation": country["population"]
     })
-    # Append the list of 'cleaned' list of dics w/specified fields 
-    print(cleaned)
 
 # Display a menu in a while loop
 while True:
