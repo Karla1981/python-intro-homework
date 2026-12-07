@@ -98,9 +98,6 @@ while True:
 
                 # Apend the found country to our 'matches' variable
                 matches.append(country)
-        
-        # check for first item - helpped me find the misspelling poulation word in a country.
-        print(matches[0])
 
         # This helps with the mispelling poulation word in country. 
         for country in matches:
